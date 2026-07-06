@@ -1,5 +1,5 @@
 const express = require('express');
-const mockData = require('./user');
+const mockData = require('./data1');
 
 const app = express();
 const PORT = 3000;
