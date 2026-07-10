@@ -1,15 +1,23 @@
 const express = require('express');
-const mockData = require('./data1');
-
 const app = express();
 const PORT = 3000;
 
-app.get('/', (request, response) => {
-    response.send("Hello! My Node.js server is running!");
+app.use(express.json());
+
+let books = [
+    {id: 1, title: "Harry Potter", author: "Author 1"},
+    {id: 2, title: "Lord of the Rings", author: "Author 2"}
+];
+
+app.get('/api/books', (req, res) => {
+    res.json(books);
 });
 
-app.get('/api/users', (request, response) => {
-    response.json(mockData);
+app.post('/api/books', (req, res) => {
+    const newBook = req.body;
+    newBook.id = books.length + 1;
+    books.push(newBook);
+    res.send("Book added successfully!");
 });
 
 app.listen(PORT, () => {
